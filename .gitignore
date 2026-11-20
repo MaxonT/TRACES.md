@@ -7,3 +7,4 @@ dist/
 *_out/
 .DS_Store
 .trace/*.lock
+.trace/
