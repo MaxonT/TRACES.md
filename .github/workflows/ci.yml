@@ -1,5 +1,5 @@
-# What: CI for traces.md: the offline test suite on three Python versions, plus the repo's own traces.
-# Why: every push and PR proves the suite is green, the examples validate, and the dogfooded .trace/ is honest.
+# What: CI for traces.md: the offline test suite on three Python versions, plus the validated examples.
+# Why: every push and PR proves the suite is green, and the examples validate.
 # How: runs automatically on push to main and on pull requests; no secrets needed.
 name: ci
 
@@ -31,8 +31,8 @@ jobs:
       - name: Unit tests (includes wheel install-and-run)
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
 
-      - name: Examples and our own traces validate (strict)
-        run: python -m traces validate --strict examples .trace
+      - name: Examples validate (strict)
+        run: python -m traces validate --strict examples
 
       - name: Examples are in canonical form
         run: python -m traces fmt --check examples

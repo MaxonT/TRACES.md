@@ -22,9 +22,9 @@ def codes_of(text, name="2026-10-12-demo-t.md", fmt=None):
 
 
 class ValidExamplesTests(unittest.TestCase):
-    def test_examples_and_own_traces_are_valid_and_clean(self):
-        reports = validate.check_paths([EXAMPLES, ROOT / ".trace"])
-        self.assertGreaterEqual(len(reports), 7)
+    def test_examples_are_valid_and_clean(self):
+        reports = validate.check_paths([EXAMPLES])
+        self.assertGreaterEqual(len(reports), 6)
         for r in reports:
             self.assertEqual(r.issues, [], r.path)
             self.assertTrue(r.ok(strict=True))

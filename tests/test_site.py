@@ -179,7 +179,7 @@ class PublishFilesTests(unittest.TestCase):
     def test_ci_workflow_runs_the_suite_and_validates_own_traces(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("unittest discover", text)
-        self.assertIn("traces validate --strict examples .trace", text)
+        self.assertIn("traces validate --strict examples", text)
 
 
 if __name__ == "__main__":

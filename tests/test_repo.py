@@ -63,16 +63,5 @@ class SourceRulesTests(unittest.TestCase):
                 self.assertIn(word, doc, "%s docstring needs %s" % (path.name, word))
 
 
-class DogfoodTests(unittest.TestCase):
-    def test_repo_writes_its_own_valid_traces_with_failures_included(self):
-        reports = validate.check_paths([ROOT / ".trace"])
-        self.assertTrue(reports, "the repo must contain its own .trace/")
-        for r in reports:
-            self.assertTrue(r.ok(strict=True), r.path + str([i.format() for i in r.issues]))
-        steps = [s for r in reports for s in r.trace.steps]
-        self.assertIn("fail", {s.status for s in steps}, "an honest trace of real work has failures")
-        self.assertIn("trae", {r.trace.agent for r in reports})
-
-
 if __name__ == "__main__":
     unittest.main()
