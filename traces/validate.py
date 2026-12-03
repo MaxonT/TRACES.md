@@ -22,7 +22,8 @@ NARRATIVE_WORDS_RE = re.compile(
     r"\b(?:let me|let's|my plan|probably|maybe|hopefully|seems? (?:to|like))\b", re.IGNORECASE)
 
 EXIT_NONZERO_RE = re.compile(
-    r"\bexit(?:ed)?(?:\s+with)?(?:\s+(?:code|status))?\s*[:=]?\s*(-?[1-9]\d*)\b", re.IGNORECASE)
+    r"\b(?:exit(?:ed)?(?:\s+with)?(?:\s+(?:code|status))?|"
+    r"return\s*code|returncode|rc|status)\s*[:=]?\s*(-?[1-9]\d*)\b", re.IGNORECASE)
 FAILURE_WORDS_RE = re.compile(
     r"\b(?:errors?|failed|failures?|exceptions?|traceback|timed out|timeout|denied|"
     r"not found|no such file|fatal|segmentation fault|refused|unreachable|unauthorized|"

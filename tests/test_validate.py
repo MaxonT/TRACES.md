@@ -107,7 +107,7 @@ class RuleTests(unittest.TestCase):
 
     def test_hidden_failure_variants(self):
         bad = ["exit 1", "exited with code 127", "exit code: 2, 3 failed", "exit status -1",
-               "Exit 130"]
+               "Exit 130", "returncode 1", "return code 1", "rc=1", "status 1"]
         for detail in bad:
             codes, _ = codes_of(HEAD + "2026-10-12T10:00:05-05:00 | t | a | ok: %s\n" % detail)
             self.assertEqual(codes, ["E040"], detail)
